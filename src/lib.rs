@@ -25,7 +25,23 @@ const CC_ALL_SOUND_OFF: u8 = 120;
 const CC_ALL_NOTES_OFF: u8 = 123;
 
 /// Presets that ship with the pianos, embedded at compile time.
-const FACTORY_PRESETS: &[&str] = &[];
+const FACTORY_PRESETS: &[&str] = &[
+    include_str!("../presets/stage-seventy-three.ichospreset"),
+    include_str!("../presets/suitcase-ballad.ichospreset"),
+    include_str!("../presets/glass-bells.ichospreset"),
+    include_str!("../presets/fusion-bark.ichospreset"),
+    include_str!("../presets/slow-phase-dreams.ichospreset"),
+    include_str!("../presets/dusty-sampler.ichospreset"),
+    include_str!("../presets/class-of-sixty-eight.ichospreset"),
+    include_str!("../presets/velvet-reeds.ichospreset"),
+    include_str!("../presets/midnight-logic.ichospreset"),
+    include_str!("../presets/reed-riot.ichospreset"),
+    include_str!("../presets/funk-machine.ichospreset"),
+    include_str!("../presets/touch-wah-clav.ichospreset"),
+    include_str!("../presets/hollow-body.ichospreset"),
+    include_str!("../presets/harpsichord-lute.ichospreset"),
+    include_str!("../presets/swamp-strings.ichospreset"),
+];
 
 /// The factory presets, parsed.
 pub fn factory_presets() -> Vec<ichos::Preset> {
