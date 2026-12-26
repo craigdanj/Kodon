@@ -29,13 +29,15 @@ a room.
 ```bash
 cargo run --release                    # the desktop app
 tools/bundle-macos.sh                  # target/bundle/Kodon.app
-cargo ichos bundle kodon --release     # the plugins, in target/bundled
+cargo ichos bundle kodon --release     # VST3, CLAP and AU, in target/bundled
+cargo ichos bundle kodon --release --format lv2    # LV2
 cargo test                             # sound, controls and presets
 cargo run --release --example demo     # every preset to target/demo/*.wav
 cargo run --release --example load     # how much CPU it needs
 ```
 
-Ichos is expected beside this folder, at `../Ichos`.
+Ichos is expected beside this folder, at `../Ichos`. Building the Audio Unit
+fetches the CLAP wrapper and Apple's AudioUnitSDK from GitHub.
 
 ## Where things are
 
