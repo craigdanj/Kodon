@@ -242,6 +242,7 @@ impl Default for Settings {
 /// What the panel shows of the engine.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct View {
+    pub sample_rate: f32,
     /// The key struck last.
     pub key: u8,
     /// How far its bar swings, in reaches of the pickup, or how loud its
@@ -349,7 +350,12 @@ impl Engine {
             volume: glide(0.02),
             noise_level: glide(0.02),
             quiet: usize::MAX,
-            view: View::default(),
+            view: View {
+                sample_rate,
+                key: 60,
+                tremolo: (1.0, 1.0),
+                ..View::default()
+            },
         };
         let s = engine.settings;
         engine.apply(&s);
